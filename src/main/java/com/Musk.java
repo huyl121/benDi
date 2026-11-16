@@ -39,27 +39,6 @@ public class Musk {
         PrivateConfig.before(args[0], "0-" + args[1]);
         PrivateConfig.xsw(true);
 
-//        JSONObject config = readJsonFile("E:/code/biance/data.json");
-
-//        JSONArray jsonArray = config.getJSONArray("data");
-
-   /*map.put("1000LUNCUSDT",	135d	);
-        map.put("ARUSDT",	1.5	);
-        map.put("ATOMUSDT",	2.55	);
-        map.put("BCHUSDT",	0.034	);
-        map.put("BNBUSDT",	0.01	);
-        map.put("BTCUSDT", 0.002);
-        map.put("COMPUSDT", 0.193);
-        map.put("ETHUSDT", 0.002);
-        map.put("EVAAUSDT",	6.3	);
-        map.put("GIGGLEUSDT",	0.08	);
-        map.put("LUNA2USDT",	48d	);
-        map.put("PIPPINUSDT",	11d	);
-        map.put("USTCUSDT",	762d	);
-        map.put("ZECUSDT",	0.012	);
-        map.put("ZENUSDT",	0.7	);*/
-
-
         int isOk = 1; //0：币安，1：ok的概况，2：okd带单；3：聪明钱
         JSONArray jsonArray = new JSONArray();
         getOp(jsonArray, "9F25A5FBE6CFF912", System.currentTimeMillis(), isOk, 1);

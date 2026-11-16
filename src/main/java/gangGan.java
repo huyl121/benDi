@@ -33,9 +33,9 @@ public class gangGan {
         for (Map.Entry<String, Object> entry : jsonObject.entrySet()) {
             String key = entry.getKey();
             Integer value = (Integer)entry.getValue();
-            if(value > 20){
+            /*if(value > 20){
                 value = 20;
-            }
+            }*/
             System.out.println("\"" + key + "\":" + value + ",");
         }
     }
