@@ -53,7 +53,10 @@ public class ShiJianJianGe {
         List<String> list = new ArrayList<String>(Arrays.asList(
 
 
-                "5251947958462815488"
+                "5080014986897740289",
+                "5156287639231681792",
+                "5170840172013081600",
+                "5078006013030982144"
 
 
 
@@ -184,6 +187,7 @@ public class ShiJianJianGe {
 
 
     static SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    static BigDecimal yingLvTatal = new BigDecimal("0");
     //详细做单信息
     public static void youMeiYouZaoJia(ThreadPoolExecutor threadPoolExecutor) throws InterruptedException, ParseException {
         int error = 0;
@@ -197,11 +201,11 @@ public class ShiJianJianGe {
         int totalCount = 0;
         long time = 0;
         BigDecimal shouXuFei = PrivateConfig.ling;
-        for (int i = 1; i <= 120; i++) {
+        for (int i = 1; i <= 1; i++) {
             if(error>=3){
                 break;
             }
-            JSONArray jsonArray = getPositionHistorys(threadPoolExecutor, i, 10);
+            JSONArray jsonArray = getPositionHistorys(threadPoolExecutor, i, 20);
             if(CollectionUtils.isEmpty(jsonArray)){
                 i--;
                 error++;
@@ -248,7 +252,7 @@ public class ShiJianJianGe {
                     }
 
                     System.out.println(sdf.format(new Date(openedTime)) + "/" + qian + "/" + timeCha1+ "/" + yingLv+ "/"  + trade.getString(PrivateConfig.symbol));
-
+                    yingLvTatal = yingLvTatal.add(yingLv);
 
                     if(closedTime != null){
                         Long timeCha = (closedTime-openedTime)/1000/60;
@@ -262,6 +266,8 @@ public class ShiJianJianGe {
             System.out.println(sol);.
         }*/
 
+        System.out.println("总共挣了百分比：" + yingLvTatal);
+        yingLvTatal = new BigDecimal("0");
         System.out.println("总共挣了：" + total);
         System.out.println("手续费：" + shouXuFei);
         System.out.println("平均每单多少分钟：" + time/totalCount);

@@ -4,3 +4,6 @@ gangGan
 Musk
     获取最低跟单金额
 
+ShiJianJianGe
+    youMeiYouZaoJia
+        查看历史持仓，分析数据，例如赢率

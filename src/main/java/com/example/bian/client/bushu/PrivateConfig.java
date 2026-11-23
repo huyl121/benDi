@@ -738,6 +738,32 @@ public class PrivateConfig {
         }
     }
 
+    public static boolean isMai(String side, String positionSide){
+        if (PositionSide.BOTH.toString().equals(positionSide)) {
+            //单向
+            if (OrderSide.BUY.toString().equals(side)) {
+                return true;
+            } else {
+                return false;
+            }
+        }else {
+            /*做多
+            买：side=BUY,positionSide=LONG
+            卖：side=SELL,positionSide=LONG
+
+            做空
+            买：side=SELL,positionSide=SHORT
+            卖：side=BUY,positionSide=SHORT*/
+            if((OrderSide.BUY.toString().equals(side) && PositionSide.LONG.toString().equals(positionSide))
+                    || (OrderSide.SELL.toString().equals(side) && PositionSide.SHORT.toString().equals(positionSide))){
+                return true;
+            }else {
+                return false;
+            }
+
+        }
+    }
+
     public static boolean isDuo(String side, String positionSide, BigDecimal realizedProfit){
         if (PositionSide.BOTH.toString().equals(positionSide)) {
             //单向
@@ -1005,7 +1031,7 @@ public class PrivateConfig {
 
     public static JSONArray readData() {
 
-        JSONObject config = readJsonFile("E:/code/biance/data.json");
+        JSONObject config = readJsonFile("E:/code/benDi/data.json");
 
         return config.getJSONArray("data");
     }

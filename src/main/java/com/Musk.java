@@ -8,8 +8,10 @@ import com.example.bian.client.RequestOptions;
 import com.example.bian.client.SyncRequestClient;
 import com.example.bian.client.bushu.PrivateConfig;
 import com.example.bian.client.bushu.T5;
+import com.example.bian.client.model.enums.CandlestickInterval;
 import com.example.bian.client.model.enums.OrderSide;
 import com.example.bian.client.model.enums.PositionSide;
+import com.example.bian.client.model.market.Candlestick;
 import com.example.bian.client.model.market.ExchangeInfoEntry;
 import com.example.bian.client.model.market.ExchangeInformation;
 import com.sun.jna.platform.win32.WinDef;
@@ -39,15 +41,18 @@ public class Musk {
         PrivateConfig.before(args[0], "0-" + args[1]);
         PrivateConfig.xsw(true);
 
-        int isOk = 1; //0：币安，1：ok的概况，2：okd带单；3：聪明钱
+        RequestOptions options = new RequestOptions();
+        SyncRequestClient syncRequestClient = SyncRequestClient.create(PrivateConfig.API_KEY, PrivateConfig.SECRET_KEY, options);
+
+
+        int isOk = 0; //0：币安，1：ok的概况，2：okd带单；3：聪明钱
         JSONArray jsonArray = new JSONArray();
-        getOp(jsonArray, "9F25A5FBE6CFF912", System.currentTimeMillis(), isOk, 1);
-        BigDecimal beiShu = new BigDecimal("0.0025");
+        getOp(jsonArray, "4735056052019030017", System.currentTimeMillis(), isOk, 1);
+        BigDecimal beiShu = new BigDecimal("0.1");
         Map<String, BigDecimal> mapCount = new HashMap();
 
 
-        RequestOptions options = new RequestOptions();
-        SyncRequestClient syncRequestClient = SyncRequestClient.create(PrivateConfig.API_KEY, PrivateConfig.SECRET_KEY, options);
+
         ExchangeInformation exchangeInformation = syncRequestClient.getExchangeInformation();
         List<ExchangeInfoEntry> exchangeInfoEntryList = exchangeInformation.getSymbols();
         Map<String, BigDecimal> zuiDiMoney = new HashMap<>();//币种最低购买金额
@@ -92,7 +97,7 @@ public class Musk {
                     continue;
                 }
             }else {
-                if (!PrivateConfig.isMai(side, positionSide, realizedProfit)) {
+                if (!PrivateConfig.isMai(side, positionSide)) {
                     continue;
                 }
             }

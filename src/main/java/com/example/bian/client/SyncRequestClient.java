@@ -108,7 +108,7 @@ public interface SyncRequestClient {
 
     /**
      * Get kline/candlestick bars for a symbol.
-     *
+     *  查询时间段内的币种价格
      * @return Kline/candlestick bars for a symbol.
      */
     List<Candlestick> getCandlestick(String symbol, CandlestickInterval interval, Long startTime, Long endTime, Integer limit);
