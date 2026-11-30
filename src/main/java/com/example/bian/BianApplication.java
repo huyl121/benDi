@@ -31,7 +31,7 @@ public class BianApplication {
         if(args.length==0){
             args = new String[3];
             args[0] = "E:/code/benDi";
-            args[1] = "bianGenDanNew";
+            args[1] = "chuJin";
             args[2] = "a10000000";
         }
 
@@ -308,6 +308,18 @@ public class BianApplication {
         }
 
 
+        if ("chuJin".equals(args[1])) {
+            if(PrivateConfig.daiLi.equals("1")) {
+                System.out.println("开代理");
+                System.setProperty("https.proxySet", "true");
+                System.setProperty("https.proxyHost", "127.0.0.1");
+                System.setProperty("https.proxyPort", PrivateConfig.port);
+            }
+            System.out.println("出金开始");
+            出金 huoQuDingDan = new 出金();
+            huoQuDingDan.method();
+            System.out.println("出金完成");
+        }
 
 
 
