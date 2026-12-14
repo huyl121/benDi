@@ -1542,6 +1542,9 @@ public class PrivateConfig {
 
     static SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     public static String timeTo(Long time) {
+        if(time == null){
+            return null;
+        }
         String sd = sdf.format(new Date(time)); // 时间戳转换日期
         return sd;
     }

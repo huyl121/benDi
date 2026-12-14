@@ -47,8 +47,8 @@ public class Musk {
 
         int isOk = 0; //0：币安，1：ok的概况，2：okd带单；3：聪明钱
         JSONArray jsonArray = new JSONArray();
-        getOp(jsonArray, "4794150057005208320", System.currentTimeMillis(), isOk, 1);
-        BigDecimal beiShu = new BigDecimal("0.0013");
+        getOp(jsonArray, "5170016259600335617", System.currentTimeMillis(), isOk, 1);
+        BigDecimal beiShu = new BigDecimal("0.039");
         Map<String, BigDecimal> mapCount = new HashMap();
 
 
@@ -81,6 +81,7 @@ public class Musk {
 
             JSONObject jsonObject = (JSONObject) o;
             String symbol = jsonObject.getString("symbol");
+            Long opened = jsonObject.getLong("orderUpdateTime");
             if(isOk == 1){
                 symbol = jsonObject.getString("baseName") + "USDT";
             }else if(isOk == 2){
@@ -138,7 +139,7 @@ public class Musk {
                 } else {
 
                     System.out.println();
-                    System.out.println("失败的：" + symbol + ";" + executedQty.multiply(beiShu));
+                    System.out.println(PrivateConfig.timeTo(opened) + "失败的：" + symbol + ";" + executedQty.multiply(beiShu));
 
                     /*BigDecimal bei2 = executedQty.multiply(beiShu).multiply(new BigDecimal("2")).min(mapCount.get(symbol));
                     if (bei2.compareTo(mapCount.get(symbol)) >= 0) {
