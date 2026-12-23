@@ -47,8 +47,8 @@ public class Musk {
 
         int isOk = 0; //0：币安，1：ok的概况，2：okd带单；3：聪明钱
         JSONArray jsonArray = new JSONArray();
-        getOp(jsonArray, "5170016259600335617", System.currentTimeMillis(), isOk, 1);
-        BigDecimal beiShu = new BigDecimal("0.039");
+        getOp(jsonArray, "5121809002771580416", System.currentTimeMillis(), isOk, 1);
+        BigDecimal beiShu = new BigDecimal("0.21");
         Map<String, BigDecimal> mapCount = new HashMap();
 
 
